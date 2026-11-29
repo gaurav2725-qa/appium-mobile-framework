@@ -28,8 +28,10 @@ public class ApiDemosTest extends BaseTest {
         HomeScreen homeScreen = new HomeScreen();
         List<String> menuItems = homeScreen.getMenuItemTexts();
 
-        Assert.assertFalse(menuItems.isEmpty(),
-                "Menu items should be visible");
+        Assert.assertTrue(menuItems.contains("Accessibility"),
+                "Accessibility menu item should be visible");
+        Assert.assertTrue(menuItems.contains("Views"),
+                "Views menu item should be visible");
 
         logger.info("Home screen loaded with {} items",
                 menuItems.size());
@@ -43,16 +45,8 @@ public class ApiDemosTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testAccessibilityMenuItemExists() {
         HomeScreen homeScreen = new HomeScreen();
-        List<String> items = homeScreen.getMenuItemTexts();
-
-        logger.info("Available menu items: {}", items);
-
-        Assert.assertFalse(items.isEmpty(),
-                "At least one menu item should be visible");
-
-        boolean hasItems = items.size() > 0;
-        Assert.assertTrue(hasItems,
-                "App should have menu items");
+        Assert.assertTrue(homeScreen.isMenuItemDisplayed("Accessibility"),
+                "Accessibility menu item should be visible");
     }
 
     @Test
@@ -65,9 +59,7 @@ public class ApiDemosTest extends BaseTest {
 
         logger.info("Current activity: {}", activity);
 
-        Assert.assertNotNull(activity,
-                "Activity should not be null");
-        Assert.assertFalse(activity.isEmpty(),
-                "Activity should not be empty");
+        Assert.assertTrue(activity.endsWith(".ApiDemos"),
+                "ApiDemos activity should be active");
     }
 }
