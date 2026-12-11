@@ -51,28 +51,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
-          script: |
-            set -euo pipefail
-
-            curl --fail --location --retry 3 --output "$RUNNER_TEMP/ApiDemos-debug.apk" https://github.com/appium/android-apidemos/releases/download/v6.0.18/ApiDemos-debug.apk
-            adb install -r "$RUNNER_TEMP/ApiDemos-debug.apk"
-
-            npm install --global appium@2.19.0
-            appium driver install uiautomator2@4.2.9
-            appium --address 127.0.0.1 --port 4723 >"$RUNNER_TEMP/appium.log" 2>&1 &
-            appium_pid=$!
-            trap 'kill "$appium_pid" || true' EXIT
-
-            for attempt in $(seq 1 60); do
-              if curl --silent --fail http://127.0.0.1:4723/status | jq -e '.value.ready' >/dev/null; then
-                break
-              fi
-              sleep 2
-            done
-
-            curl --silent --fail http://127.0.0.1:4723/status | jq -e '.value.ready' >/dev/null || { cat "$RUNNER_TEMP/appium.log"; exit 1; }
-
-            mvn --batch-mode --no-transfer-progress clean test
+          script: bash .github/scripts/run-appium-tests.sh
 
       - name: Upload Appium test reports
         if: failure()
