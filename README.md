@@ -3,6 +3,21 @@
 Java mobile UI automation framework using Appium, Selenium, TestNG, and Allure.
 The current suite targets the Appium ApiDemos Android application.
 
+## Description and workflow
+
+**Description:** A Java mobile UI automation framework using Appium, Selenium, TestNG, and Allure to test the
+ApiDemos Android application.
+
+**Workflow:**
+1. Start Appium with UiAutomator2 and connect an Android emulator or device with ApiDemos
+   installed.
+2. The TestNG suite creates an Appium session using the configured server and device
+   settings.
+3. Tests interact with ApiDemos and report results through the test and Allure reporting
+   setup.
+
+**Run and validate:** With the device and Appium server ready, run `mvn clean test`.
+
 ## Requirements
 
 - Java 17 and Maven
