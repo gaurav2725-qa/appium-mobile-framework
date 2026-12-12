@@ -39,5 +39,7 @@ Start Appium and the Android device, then run:
 mvn clean test
 ```
 
-Tests require a configured Android device; this repository currently has no
-device-backed GitHub Actions workflow.
+Tests require a configured Android device. GitHub Actions runs them on an
+Android API 35 emulator, installs ApiDemos from the official Appium
+`android-apidemos` v6.0.18 release, and starts Appium with UiAutomator2. The
+workflow uses no external account or secret.

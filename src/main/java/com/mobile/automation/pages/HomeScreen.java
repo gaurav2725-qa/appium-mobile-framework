@@ -19,6 +19,8 @@ public class HomeScreen extends BasePage {
     @Step("Get all menu items")
     public List<String> getMenuItemTexts() {
         logger.info("Getting all menu items");
+        wait.until(d -> d.findElements(MENU_ITEMS).stream()
+                .anyMatch(item -> "Accessibility".equals(item.getText())));
         List<WebElement> items = findElements(MENU_ITEMS);
         return items.stream()
                 .map(WebElement::getText)
@@ -38,9 +40,8 @@ public class HomeScreen extends BasePage {
 
     @Step("Check if menu item exists: {itemText}")
     public boolean isMenuItemDisplayed(String itemText) {
-        List<WebElement> items = findElements(MENU_ITEMS);
-        return items.stream()
-                .anyMatch(el -> el.getText().equals(itemText));
+        return wait.until(d -> d.findElements(MENU_ITEMS).stream()
+                .anyMatch(item -> itemText.equals(item.getText())));
     }
 
     @Step("Get current activity")

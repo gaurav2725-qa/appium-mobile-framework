@@ -28,6 +28,7 @@ public class ApiDemosTest extends BaseTest {
         HomeScreen homeScreen = new HomeScreen();
         List<String> menuItems = homeScreen.getMenuItemTexts();
 
+        logger.info("Home screen menu items found: {}", menuItems);
         Assert.assertTrue(menuItems.contains("Accessibility"),
                 "Accessibility menu item should be visible");
         Assert.assertTrue(menuItems.contains("Views"),
@@ -45,6 +46,8 @@ public class ApiDemosTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testAccessibilityMenuItemExists() {
         HomeScreen homeScreen = new HomeScreen();
+        logger.info("Home screen menu items found: {}",
+                homeScreen.getMenuItemTexts());
         Assert.assertTrue(homeScreen.isMenuItemDisplayed("Accessibility"),
                 "Accessibility menu item should be visible");
     }
