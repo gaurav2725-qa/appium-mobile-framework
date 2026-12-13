@@ -53,12 +53,24 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
           script: bash .github/scripts/run-appium-tests.sh
 
-      - name: Upload Appium test reports
+      - name: Capture Android emulator diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          adb logcat -d -t 3000 \
+            | grep -Ei "ANR|System UI isn.t responding|com.android.systemui" \
+            > "$RUNNER_TEMP/android-system-ui.log" || true
+          adb exec-out screencap -p > "$RUNNER_TEMP/android-emulator.png" || true
+
+      - name: Upload Appium failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: appium-test-reports
+          name: appium-failure-diagnostics
           path: |
             target/surefire-reports/
-            target/allure-results/
+            allure-results/
+            ${{ runner.temp }}/appium.log
+            ${{ runner.temp }}/android-system-ui.log
+            ${{ runner.temp }}/android-emulator.png
           if-no-files-found: ignore

@@ -1,5 +1,6 @@
 package com.mobile.automation.pages;
 
+import io.appium.java_client.AppiumBy;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -15,12 +16,17 @@ public class HomeScreen extends BasePage {
 
     private static final By MENU_ITEMS =
             By.className("android.widget.TextView");
+    private static final By ACCESSIBILITY_ITEM =
+            AppiumBy.androidUIAutomator(
+                    "new UiSelector().text(\"Accessibility\")");
+    private static final By SYSTEM_UI_NOT_RESPONDING =
+            AppiumBy.androidUIAutomator(
+                    "new UiSelector().text(\"System UI isn't responding\")");
 
     @Step("Get all menu items")
     public List<String> getMenuItemTexts() {
         logger.info("Getting all menu items");
-        wait.until(d -> d.findElements(MENU_ITEMS).stream()
-                .anyMatch(item -> "Accessibility".equals(item.getText())));
+        waitForMenuReady();
         List<WebElement> items = findElements(MENU_ITEMS);
         return items.stream()
                 .map(WebElement::getText)
@@ -40,8 +46,18 @@ public class HomeScreen extends BasePage {
 
     @Step("Check if menu item exists: {itemText}")
     public boolean isMenuItemDisplayed(String itemText) {
+        waitForMenuReady();
         return wait.until(d -> d.findElements(MENU_ITEMS).stream()
                 .anyMatch(item -> itemText.equals(item.getText())));
+    }
+
+    private void waitForMenuReady() {
+        wait.until(d -> !d.findElements(ACCESSIBILITY_ITEM).isEmpty()
+                || !d.findElements(SYSTEM_UI_NOT_RESPONDING).isEmpty());
+        if (!driver.findElements(SYSTEM_UI_NOT_RESPONDING).isEmpty()) {
+            throw new IllegalStateException(
+                    "Android System UI is not responding; inspect the attached emulator diagnostics");
+        }
     }
 
     @Step("Get current activity")

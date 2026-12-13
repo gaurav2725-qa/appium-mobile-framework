@@ -1,5 +1,6 @@
 package com.mobile.automation.pages;
 
+import com.mobile.automation.config.ConfigManager;
 import com.mobile.automation.driver.DriverManager;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
@@ -20,12 +21,12 @@ public class BasePage {
 
     protected AndroidDriver driver;
     protected WebDriverWait wait;
-    private static final int TIMEOUT = 15;
 
     public BasePage() {
         this.driver = DriverManager.getDriver();
         this.wait = new WebDriverWait(driver,
-                Duration.ofSeconds(TIMEOUT));
+                Duration.ofSeconds(ConfigManager.getInstance()
+                        .getInt("explicit.wait", 30)));
     }
 
     protected void click(WebElement element) {

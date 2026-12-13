@@ -39,9 +39,7 @@ public class DriverManager {
             AndroidDriver driver = new AndroidDriver(
                     new URL(serverUrl), options);
 
-            driver.manage().timeouts()
-                    .implicitlyWait(Duration.ofSeconds(
-                            config.getInt("implicit.wait", 10)));
+            driver.manage().timeouts().implicitlyWait(Duration.ZERO);
 
             driverThread.set(driver);
             logger.info("AndroidDriver initialised successfully");

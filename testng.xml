@@ -2,6 +2,10 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Appium Mobile Framework" verbose="1">
 
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
     <test name="ApiDemos Tests">
         <classes>
             <class name="com.mobile.automation.tests.ApiDemosTest"/>

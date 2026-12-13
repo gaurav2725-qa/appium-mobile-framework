@@ -43,3 +43,10 @@ Tests require a configured Android device. GitHub Actions runs them on an
 Android API 35 emulator, installs ApiDemos from the official Appium
 `android-apidemos` v6.0.18 release, and starts Appium with UiAutomator2. The
 workflow uses no external account or secret.
+
+The framework uses explicit waits only. If a test fails in CI, it attaches the
+current Android page source and screenshot to Allure results and preserves
+those results with the Appium server log, emulator screenshot, and targeted
+system-UI log lines as a workflow artifact. If Android reports that System UI
+is not responding, the menu check fails with an environment-specific message
+instead of a misleading locator timeout.
